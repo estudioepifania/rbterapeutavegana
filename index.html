@@ -238,7 +238,7 @@ html.nolock{overflow:hidden}
 <div class="box"><svg class="ic" aria-hidden="true"><use href="#sprig"/></svg><h4 style="margin-bottom:12px">Pra potencializar o carinho:</h4><ul class="up"><li>Cartinha autoral</li><li>Mini arranjo de flores</li><li>Caixinha com presente artesanal, vela aromática, chá natural, escalda-pés terapêutico (para levar pra casa).</li></ul></div></div><p class="end">Combine os mimos do jeito que preferir e transforme uma sessão em um presente cheio de significado.</p></section>
 <section class="pn blk contact" id="contato"><div class="orn"><svg class="ic" aria-hidden="true"><use href="#sprig"/></svg></div><p class="kicker" style="margin-top:14px">Terapeuta vegana</p><h2 class="nm">Raphaella Bastos</h2><p class="sub">Estética natural e terapias</p>
 <div class="btns"><a class="pill" href="https://wa.me/5512996690399"><svg class="ic"><use href="#wa"/></svg>WhatsApp</a><a class="pill" href="https://instagram.com/rb.terapeutavegana"><svg class="ic"><use href="#ig"/></svg>Instagram</a></div></section>
-<section class="pn fin" id="final"><p class="mis">Proposta pensada visando o consumo consciente, respeito à saúde e à natureza.</p></section>
+<section class="pn fin" id="final"><p class="mis">Proposta pensada visando o consumo consciente, respeitando sua saúde e a preservação do meio ambiente.</p></section>
 <p class="dev">Desenvolvido por: <a href="https://instagram.com/epifaniaestudio.br" target="_blank" rel="noopener">Estúdio Epifania</a></p>
 </main>
 <div class="cbar" id="cbar" aria-live="polite"><div class="t"><span id="cn">0 itens</span><b id="ct">R$ 0</b></div><button class="cbtn" id="copen" type="button">Ver pedido</button></div>
@@ -286,7 +286,7 @@ document.querySelectorAll("#mimos .box h4").forEach(h=>{
  last.after(vc())});
 document.querySelectorAll("#mimos .up li").forEach(li=>{
  const t=clean(li.textContent),n=t.length>40?clean(t.split(",")[0]):t;
- const sp=document.createElement("span");while(li.firstChild)sp.appendChild(li.firstChild);sp.appendChild(vc());li.appendChild(sp);li.appendChild(mk("m",n,null))});
+ const sp=document.createElement("span");while(li.firstChild)sp.appendChild(li.firstChild);const free=/^cartinha/i.test(n);if(!free)sp.appendChild(vc());li.appendChild(sp);li.appendChild(mk("m",n,free?0:null))});
 const $=id=>document.getElementById(id);
 const bar=$("cbar"),dlg=$("cart"),body=$("cbody"),toast=$("toast");
 let tt,stk=false;
@@ -317,7 +317,7 @@ function sync(){
  if(dlg.open)draw();
  if(!n&&dlg.open)dlg.close()}
 function line(i){
- const v=i.kind==="e"?'<span class="vl ac">bônus</span>':i.price==null?'<span class="vl ac">a combinar</span>':'<span class="vl">'+fmt(i.price*i.qty)+'</span>';
+ const v=i.kind==="e"?'<span class="vl ac">bônus</span>':i.price===0?'<span class="vl ac">grátis</span>':i.price==null?'<span class="vl ac">a combinar</span>':'<span class="vl">'+fmt(i.price*i.qty)+'</span>';
  const q=i.kind==="m"?'<div class="qty"><button type="button" data-q="-1" data-id="'+i.id+'" aria-label="Diminuir">−</button><span aria-live="polite">'+i.qty+'</span><button type="button" data-q="1" data-id="'+i.id+'" aria-label="Aumentar">+</button></div>':"";
  return '<li><span class="nm2">'+i.name+'</span>'+q+v+'<button class="rm" type="button" data-rm="'+i.id+'" aria-label="Remover '+i.name+'">×</button></li>'}
 function draw(){
@@ -334,7 +334,7 @@ function draw(){
  $("csend").disabled=!cart.length}
 function msg(){
  const by=k=>cart.filter(c=>c.kind===k);
- const nm=i=>i.name+(i.kind==="m"&&i.qty>1?" x"+i.qty:"")+(i.price!=null?" ("+fmt(i.price*i.qty)+")":" (valor a combinar)");
+ const nm=i=>i.name+(i.kind==="m"&&i.qty>1?" x"+i.qty:"")+(i.price===0?" (grátis)":i.price!=null?" ("+fmt(i.price*i.qty)+")":" (valor a combinar)");
  const L=["Olá, Raphaella! Gostaria de fazer um agendamento pelo menu:",""];
  const t=by("t"),e=by("e"),r=by("r"),bl=by("b"),m=by("m");
  if(t.length)L.push("*Terapias:* "+t.map(nm).join("; "));
